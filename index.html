@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>clipflow — Instagram &amp; TikTok Media Downloader (HD &amp; No Watermark)</title>
+  
+  <!-- Primary Meta Tags (SEO) -->
+  <meta name="title" content="clipflow — Instagram &amp; TikTok Media Downloader (HD &amp; No Watermark)" />
+  <meta name="description" content="Fast, privacy-focused media downloader for Instagram Reels, Posts, Carousels and TikTok HD Videos without watermarks. Free, client-side, zero tracking." />
+  <meta name="keywords" content="tiktok downloader, instagram downloader, igdl, ttdl, tiktok no watermark, instagram reels download, instagram carousel zip, media downloader, cobalt alternative" />
+  <meta name="author" content="clipflow" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://clipflow.app/" />
+
+  <!-- PWA & Mobile WebApp Capabilities -->
+  <meta name="theme-color" content="#0a0e14" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="clipflow" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://clipflow.app/" />
+  <meta property="og:title" content="clipflow — Instagram &amp; TikTok Media Downloader" />
+  <meta property="og:description" content="Extract Instagram Reels, Posts, Carousels and TikTok HD Videos without watermarks at maximum bandwidth." />
+  <meta property="og:site_name" content="clipflow" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://clipflow.app/" />
+  <meta name="twitter:title" content="clipflow — Instagram &amp; TikTok Media Downloader" />
+  <meta name="twitter:description" content="Extract Instagram Reels, Posts, Carousels and TikTok HD Videos without watermarks at maximum bandwidth." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80" />
+
+  <!-- Performance Optimization: Resource Hints (WPO) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://api.saipulanuar.eu.org" />
+  <link rel="dns-prefetch" href="https://api.qrserver.com" />
+  <link rel="dns-prefetch" href="https://images.unsplash.com" />
+  
+  <!-- Font with font-display: swap for fast text rendering -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2358a6ff'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9v-2h2v2zm0-4H9V7h2v5zm4 4h-2v-2h2v2zm0-4h-2V7h2v5z'/></svg>" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- JSON-LD Structured Data for Rich Search Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "clipflow",
+    "url": "https://clipflow.app/",
+    "description": "High-performance Instagram and TikTok media utility for downloading reels, videos, carousels, and audio tracks.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "TikTok No Watermark Download",
+      "Instagram Reels HD 1080p Download",
+      "Instagram Carousel ZIP Batch Download",
+      "In-App Video & Audio Player",
+      "Frame Grabber Screenshot Tool",
+      "Mobile QR Code Transfer",
+      "Batch Multi-Link Queue"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Top Navigation Header -->
+    <header class="header" role="banner">
+      <div class="brand">
+        <a href="#" class="brand-link" id="logoLink" title="clipflow media engine homepage" aria-label="clipflow media suite homepage">
+          <div class="brand-glyph-box" aria-hidden="true">
+            <svg class="brand-glyph" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <rect x="3" y="3" width="7" height="7" rx="2" />
+              <rect x="14" y="3" width="7" height="7" rx="2" fill-opacity="0.35" />
+              <rect x="3" y="14" width="7" height="7" rx="2" fill-opacity="0.35" />
+              <rect x="14" y="14" width="7" height="7" rx="2" />
+            </svg>
+          </div>
+          <div class="brand-info">
+            <h1 class="brand-name">clipflow</h1>
+            <span class="brand-sub">media suite</span>
+          </div>
+        </a>
+        
+        <div class="status-indicator" id="latencyPinger" title="API Gateway Connected" aria-live="polite">
+          <span class="status-dot"></span>
+          <span class="status-text" id="latencyText">api ready</span>
+        </div>
+      </div>
+
+      <!-- Action & View Mode Tabs -->
+      <nav class="header-actions" role="navigation" aria-label="Main controls">
+        <div class="view-mode-tabs" role="tablist" aria-label="Mode switcher">
+          <button type="button" class="tab-btn active" id="singleModeTab" role="tab" aria-selected="true" aria-controls="singleView" title="Single URL Downloader">
+            single
+          </button>
+          <button type="button" class="tab-btn" id="batchModeTab" role="tab" aria-selected="false" aria-controls="batchView" title="Batch Multi-Link Queue">
+            batch <span class="batch-counter" id="batchTabCount">0</span>
+          </button>
+        </div>
+
+        <button type="button" class="icon-btn" id="historyBtn" aria-label="Download History" title="Recent Downloads History (Alt+H)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span class="history-badge" id="historyCountBadge" style="display: none;">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="shortcutsBtn" aria-label="Keyboard Shortcuts" title="Keyboard Shortcuts (?)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle dark or light theme" title="Switch Theme (Dark / Light)">
+          <svg class="theme-icon-dark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-light" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-shell" role="main">
+      
+      <!-- SINGLE VIEW PANEL -->
+      <section id="singleView" class="view-panel active" role="tabpanel" aria-labelledby="singleModeTab">
+        
+        <!-- Input Action Form -->
+        <form id="downloadForm" class="action-card" autocomplete="off" onsubmit="return false;">
+          
+          <div class="input-meta-bar">
+            <div class="meta-left">
+              <span class="meta-hint-text">media link</span>
+              <div class="service-detection" id="serviceBadge" style="display: none;" aria-live="polite">
+                <span class="service-pulse" aria-hidden="true"></span>
+                <span class="service-name" id="serviceName">instagram</span>
+              </div>
+            </div>
+            
+            <div class="meta-right">
+              <span class="engine-badge">auto-engine</span>
+            </div>
+          </div>
+
+          <div class="input-action-group">
+            <div class="input-wrapper">
+              <input
+                type="url"
+                id="urlInput"
+                class="url-input"
+                placeholder="paste instagram or tiktok link here..."
+                aria-label="Instagram or TikTok post URL"
+                spellcheck="false"
+                autofocus
+                required
+              />
+              
+              <button type="button" class="clear-btn" id="clearBtn" aria-label="Clear URL input" title="Clear (Esc)">
+                ✕
+              </button>
+
+              <button type="button" class="paste-btn" id="pasteBtn" aria-label="Paste from clipboard" title="Paste clipboard (Ctrl+V)">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                </svg>
+                <span>paste</span>
+              </button>
+            </div>
+
+            <div class="primary-btn-cluster">
+              <button type="submit" class="primary-cta-btn" id="downloadBtn" title="Fetch media (Enter)">
+                <span class="btn-spinner" id="btnSpinner" aria-hidden="true"></span>
+                <span class="btn-label" id="btnLabel">fetch</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="utility-row">
+            <div class="quick-toggles">
+              <label class="mute-checkbox-label" title="Extract audio only (MP3)">
+                <input type="checkbox" id="audioOnlyCheckbox" class="tiny-checkbox" />
+                <span class="custom-checkbox" aria-hidden="true"></span>
+                <span class="mute-text">audio only (mp3)</span>
+              </label>
+
+              <label class="mute-checkbox-label" title="Auto-play preview when media is loaded">
+                <input type="checkbox" id="autoPreviewCheckbox" class="tiny-checkbox" checked />
+                <span class="custom-checkbox" aria-hidden="true"></span>
+                <span class="mute-text">live preview</span>
+              </label>
+            </div>
+
+            <button type="button" class="secondary-inline-link" id="servicesModalTrigger">
+              supported specs
+            </button>
+          </div>
+
+        </form>
+
+        <!-- Processing State Card -->
+        <div class="processing-card" id="processingCard" style="display: none;" aria-live="assertive">
+          <div class="processing-header">
+            <div class="processing-step">
+              <span class="step-spinner" aria-hidden="true"></span>
+              <span class="step-text" id="processingStatusText">resolving media stream...</span>
+            </div>
+            <span class="processing-time" id="processingTimer">0.0s</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <div class="processing-meta-line" id="processingDetails">connecting to stream endpoint</div>
+        </div>
+
+        <!-- Media Inspection & Download Suite -->
+        <article class="result-card" id="resultCard" style="display: none;" aria-label="Extracted Media Results">
+          
+          <div class="result-top">
+            <div class="result-service-tag" id="resPlatformTag">
+              <span class="res-dot" aria-hidden="true"></span>
+              <span id="resPlatformName">TIKTOK</span>
+            </div>
+            
+            <div class="result-badges">
+              <span class="badge-item quality" id="resQualityBadge">No Watermark</span>
+              <span class="badge-item format" id="resFormatBadge">MP4 HD</span>
+              <span class="badge-item count" id="resItemsBadge">1 File</span>
+            </div>
+          </div>
+
+          <div class="result-main-grid">
+            
+            <!-- In-App Player Stage -->
+            <div class="media-player-stage" id="playerStage">
+              
+              <!-- Video Player -->
+              <div class="video-container" id="videoWrapper" style="display: none;">
+                <video id="liveVideoPlayer" class="interactive-video" controls playsinline preload="metadata">
+                  Your browser does not support HTML5 video playback.
+                </video>
+              </div>
+
+              <!-- Audio Player -->
+              <div class="audio-container" id="audioWrapper" style="display: none;">
+                <div class="audio-visualizer" aria-hidden="true">
+                  <span class="eq-bar bar-1"></span>
+                  <span class="eq-bar bar-2"></span>
+                  <span class="eq-bar bar-3"></span>
+                  <span class="eq-bar bar-4"></span>
+                  <span class="eq-bar bar-5"></span>
+                </div>
+                <audio id="liveAudioPlayer" class="interactive-audio" controls preload="metadata"></audio>
+                <span class="audio-track-name" id="audioTrackName">Audio Track (MP3)</span>
+              </div>
+
+              <!-- Carousel Slider -->
+              <div class="carousel-container" id="carouselWrapper" style="display: none;">
+                <div class="carousel-preview-box" id="carouselPreviewBox">
+                  <img id="carouselActiveImg" src="" alt="Post Carousel Slide" class="carousel-main-img" loading="lazy" />
+                  <span class="slide-indicator" id="slideIndicator" aria-live="polite">1 / 1</span>
+                  <button type="button" class="carousel-nav-btn prev" id="carouselPrevBtn" aria-label="Previous slide">‹</button>
+                  <button type="button" class="carousel-nav-btn next" id="carouselNextBtn" aria-label="Next slide">›</button>
+                </div>
+                <div class="carousel-thumbnails-strip" id="carouselThumbStrip"></div>
+              </div>
+
+              <!-- Static Thumbnail Fallback -->
+              <div class="static-thumb-container" id="staticThumbWrapper">
+                <img id="mediaThumbnail" src="" alt="Media Thumbnail" class="static-thumb-img" loading="lazy" />
+                <span class="duration-badge" id="resDuration">HD</span>
+              </div>
+
+            </div>
+
+            <!-- Details & Actions -->
+            <div class="media-sidebar-details">
+              
+              <div class="meta-text-block">
+                <h2 class="media-title" id="mediaTitle">Extracted Media Stream</h2>
+                <p class="media-author" id="mediaAuthor">author • direct stream</p>
+              </div>
+
+              <!-- Quick Tools -->
+              <div class="quick-tools-row">
+                <button type="button" class="tool-chip-btn" id="qrCodeBtn" title="Generate QR Code to open on mobile">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                  <span>qr phone</span>
+                </button>
+
+                <button type="button" class="tool-chip-btn" id="frameGrabberBtn" title="Capture high-resolution video screenshot">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  <span>grab frame</span>
+                </button>
+
+                <button type="button" class="tool-chip-btn" id="copyTagsBtn" title="Extract and copy hashtags from caption">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="4" y1="9" x2="20" y2="9"></line>
+                    <line x1="4" y1="15" x2="20" y2="15"></line>
+                    <line x1="10" y1="3" x2="8" y2="21"></line>
+                    <line x1="16" y1="3" x2="14" y2="21"></line>
+                  </svg>
+                  <span>hashtags</span>
+                </button>
+
+                <button type="button" class="tool-chip-btn" id="nativeShareBtn" title="Share via native device dialog">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                  </svg>
+                  <span>share</span>
+                </button>
+              </div>
+
+              <!-- ZIP Batch Download -->
+              <div class="zip-download-block" id="zipDownloadBlock" style="display: none;">
+                <button type="button" class="zip-action-btn" id="downloadZipBtn">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span id="zipBtnText">download all as .zip package</span>
+                </button>
+                <div class="zip-progress-bar-track" id="zipProgressTrack" style="display: none;" role="progressbar">
+                  <div class="zip-progress-bar" id="zipProgressBar"></div>
+                </div>
+              </div>
+
+              <!-- Download Items -->
+              <div class="download-items-container" id="downloadItemsContainer"></div>
+
+              <div class="result-actions">
+                <button type="button" class="dismiss-btn" id="newLinkBtn">
+                  ← convert another link
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="save-feedback" id="saveFeedback" style="display: none;" aria-live="polite">
+            ✓ action completed!
+          </div>
+
+        </article>
+
+        <!-- Error Card -->
+        <div class="error-card" id="errorCard" style="display: none;" role="alert">
+          <div class="error-header">
+            <span class="error-icon" aria-hidden="true">✕</span>
+            <span class="error-title" id="errorTitle">Fetch Failed</span>
+          </div>
+          <p class="error-desc" id="errorDesc">
+            Unable to extract media from this URL. Ensure the post is public and accessible.
+          </p>
+          <div class="error-actions">
+            <button type="button" class="secondary-btn" id="retryBtn">retry</button>
+            <button type="button" class="dismiss-btn" id="dismissErrorBtn">dismiss</button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- BATCH QUEUE VIEW PANEL -->
+      <section id="batchView" class="view-panel" role="tabpanel" aria-labelledby="batchModeTab" style="display: none;">
+        <div class="batch-card">
+          <div class="batch-header">
+            <div class="batch-title-box">
+              <h2 class="batch-title">batch queue downloader</h2>
+              <span class="batch-desc">paste multiple Instagram &amp; TikTok URLs (one per line)</span>
+            </div>
+            <button type="button" class="secondary-btn" id="clearBatchQueueBtn">clear</button>
+          </div>
+
+          <textarea
+            id="batchInput"
+            class="batch-textarea"
+            placeholder="https://www.tiktok.com/@creator/video/123456789&#10;https://www.instagram.com/reel/C8kP2q9A1Xz/&#10;https://vt.tiktok.com/ZSjR3y89u/"
+            rows="5"
+            aria-label="Multi-link URL queue"
+          ></textarea>
+
+          <div class="batch-actions-bar">
+            <span class="batch-stats-text" id="batchLinksCount">0 links detected</span>
+            <button type="button" class="primary-cta-btn" id="processBatchBtn">
+              <span class="btn-spinner" id="batchSpinner" aria-hidden="true"></span>
+              <span>process batch</span>
+            </button>
+          </div>
+
+          <div class="batch-queue-list" id="batchQueueList" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="terms-ethics-footer" role="contentinfo">
+        <div class="session-stats" id="sessionStats">
+          <span>session: <strong id="statsCount">0</strong> streams fetched</span>
+          <span>•</span>
+          <span>speed: <strong id="statsSpeed">full pipeline</strong></span>
+        </div>
+        <p class="terms-text">
+          by pasting a link, you agree to clipflow's
+          <button type="button" class="inline-policy-link" id="termsLink">terms</button>
+          and
+          <button type="button" class="inline-policy-link" id="ethicsLink">ethical use guidelines</button>.
+        </p>
+        <div class="keyboard-hint">
+          <kbd>Ctrl+V</kbd> paste • <kbd>Enter</kbd> download • <kbd>?</kbd> shortcuts • <kbd>Esc</kbd> clear
+        </div>
+      </footer>
+
+    </main>
+
+    <!-- QR Code Modal -->
+    <div class="modal-overlay" id="qrModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card qr-modal-card">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <h3 class="modal-title">send to mobile</h3>
+            <span class="modal-counter">qr code</span>
+          </div>
+          <button type="button" class="modal-close-btn" id="closeQrModal" aria-label="Close QR modal">✕</button>
+        </div>
+
+        <div class="qr-modal-body">
+          <div class="qr-code-box" id="qrCodeContainer">
+            <img id="qrCodeImg" src="" alt="QR Code Link" class="qr-render-img" loading="lazy" />
+          </div>
+          <p class="qr-hint">Scan with your smartphone camera to download this media directly on mobile.</p>
+          <input type="text" id="qrDirectUrl" class="qr-url-input" readonly aria-label="Direct stream URL" />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="secondary-btn" id="copyQrUrlBtn">copy stream link</button>
+          <button type="button" class="modal-action-btn" id="doneQrBtn">done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supported Specifications Modal -->
+    <div class="modal-overlay" id="servicesModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <h3 class="modal-title">engine capabilities</h3>
+            <span class="modal-counter">specifications</span>
+          </div>
+          <button type="button" class="modal-close-btn" id="closeServicesModal" aria-label="Close specs modal">✕</button>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card-item">
+            <div class="service-card-top">
+              <span class="service-item-name">📷 Instagram Reels &amp; Stories</span>
+            </div>
+            <div class="service-item-tags">
+              <span class="tag-pill highlight">1080p MP4</span>
+              <span class="tag-pill highlight">Audio Passthrough</span>
+              <span class="tag-pill">Original Framerate</span>
+            </div>
+          </div>
+
+          <div class="service-card-item">
+            <div class="service-card-top">
+              <span class="service-item-name">📷 Instagram Carousels &amp; Photos</span>
+            </div>
+            <div class="service-item-tags">
+              <span class="tag-pill highlight">Multi-Image Slide</span>
+              <span class="tag-pill highlight">Download as .ZIP</span>
+              <span class="tag-pill">High-Res JPEG</span>
+            </div>
+          </div>
+
+          <div class="service-card-item">
+            <div class="service-card-top">
+              <span class="service-item-name">♬ TikTok Clean Video</span>
+            </div>
+            <div class="service-item-tags">
+              <span class="tag-pill highlight">No Watermark</span>
+              <span class="tag-pill highlight">HD 1080p Stream</span>
+              <span class="tag-pill">Direct MP4</span>
+            </div>
+          </div>
+
+          <div class="service-card-item">
+            <div class="service-card-top">
+              <span class="service-item-name">♬ TikTok Audio Master</span>
+            </div>
+            <div class="service-item-tags">
+              <span class="tag-pill highlight">MP3 Audio</span>
+              <span class="tag-pill">320kbps Master</span>
+              <span class="tag-pill">In-App Player</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <span class="footer-note">auto-detects instagram &amp; tiktok links</span>
+          <button type="button" class="modal-action-btn" id="closeServicesBtn">close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Download History Modal -->
+    <div class="modal-overlay" id="historyModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <h3 class="modal-title">download history</h3>
+            <span class="modal-counter" id="historyModalCount">0 items</span>
+          </div>
+          <button type="button" class="modal-close-btn" id="closeHistoryModal" aria-label="Close history modal">✕</button>
+        </div>
+
+        <div class="history-list" id="historyListContainer"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="secondary-btn" id="clearAllHistoryBtn">clear history</button>
+          <button type="button" class="modal-action-btn" id="closeHistoryBtn">done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div class="modal-overlay" id="shortcutsModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card shortcuts-card">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <h3 class="modal-title">keyboard shortcuts</h3>
+            <span class="modal-counter">hotkeys</span>
+          </div>
+          <button type="button" class="modal-close-btn" id="closeShortcutsModal" aria-label="Close shortcuts modal">✕</button>
+        </div>
+
+        <div class="shortcuts-list">
+          <div class="shortcut-row">
+            <span class="shortcut-action">Focus URL bar</span>
+            <div class="shortcut-keys"><kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>L</kbd></div>
+          </div>
+          <div class="shortcut-row">
+            <span class="shortcut-action">Paste clipboard</span>
+            <div class="shortcut-keys"><kbd>Ctrl</kbd>+<kbd>V</kbd></div>
+          </div>
+          <div class="shortcut-row">
+            <span class="shortcut-action">Fetch / Download</span>
+            <div class="shortcut-keys"><kbd>Enter</kbd></div>
+          </div>
+          <div class="shortcut-row">
+            <span class="shortcut-action">Clear input or close modal</span>
+            <div class="shortcut-keys"><kbd>Esc</kbd></div>
+          </div>
+          <div class="shortcut-row">
+            <span class="shortcut-action">Toggle audio only</span>
+            <div class="shortcut-keys"><kbd>Alt</kbd>+<kbd>A</kbd></div>
+          </div>
+          <div class="shortcut-row">
+            <span class="shortcut-action">Open history</span>
+            <div class="shortcut-keys"><kbd>Alt</kbd>+<kbd>H</kbd></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <span class="footer-note">clipflow power hotkeys</span>
+          <button type="button" class="modal-action-btn" id="closeShortcutsBtn">got it</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Terms & Ethics Modal -->
+    <div class="modal-overlay" id="termsModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card terms-card">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <h3 class="modal-title">terms &amp; ethics of use</h3>
+            <span class="modal-counter">policy</span>
+          </div>
+          <button type="button" class="modal-close-btn" id="closeTermsModal" aria-label="Close terms modal">✕</button>
+        </div>
+
+        <div class="terms-content-body">
+          <section class="policy-section">
+            <h4 class="policy-heading">01. fair use &amp; archival purpose</h4>
+            <p class="policy-p">
+              clipflow is an open-source media utility intended for personal backup, offline research, and accessibility. You agree not to distribute copyrighted works commercially without permission from original authors.
+            </p>
+          </section>
+
+          <section class="policy-section">
+            <h4 class="policy-heading">02. telemetry &amp; zero logs</h4>
+            <p class="policy-p">
+              All queries are evaluated ephemerally and sent directly to the downloader endpoint without tracking identifiers, analytics cookies, or persistent request logs.
+            </p>
+          </section>
+        </div>
+
+        <div class="modal-footer">
+          <span class="footer-note">privacy first • zero tracking</span>
+          <button type="button" class="modal-action-btn" id="acceptTermsBtn">accept</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Main Application Script Bundle -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

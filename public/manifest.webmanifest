@@ -1,0 +1,19 @@
+{
+  "name": "clipflow — Media Downloader",
+  "short_name": "clipflow",
+  "description": "High-performance Instagram and TikTok media downloader with live preview, batch queue, and audio extractor.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0e14",
+  "theme_color": "#0a0e14",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='%2358a6ff'><rect width='512' height='512' rx='128' fill='%23121820'/><path d='M160 160h64v64h-64zm128 0h64v64h-64zm-128 128h64v64h-64zm128 128h64v64h-64z' fill='%2358a6ff'/></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["utilities", "multimedia", "productivity"]
+}
